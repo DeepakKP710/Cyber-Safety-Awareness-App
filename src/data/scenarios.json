@@ -1,0 +1,281 @@
+[
+  {
+    "id": "sc-1",
+    "channel": "SMS",
+    "sender": "AD-SBIBNK",
+    "title": "SBI YONO KYC Suspension",
+    "message": "URGENT: Your SBI YONO account will be blocked today because your PAN/KYC is pending. Update immediately at http://sbi-kyc-update99.xyz",
+    "isScam": true,
+    "categoryId": "fake-kyc",
+    "targetAudience": "senior",
+    "redFlags": [
+      { "phrase": "blocked today", "explanation": "Creates artificial urgency to panic you into acting without thinking." },
+      { "phrase": "http://sbi-kyc-update99.xyz", "explanation": "Suspicious .xyz domain—SBI only uses official sbi.co.in / onlinesbi.sbi domains." }
+    ],
+    "explanation": "Banks never ask you to update KYC through random SMS links. Always use the official YONO app or visit your branch."
+  },
+  {
+    "id": "sc-2",
+    "channel": "WhatsApp",
+    "sender": "+91 98XXX-XX412 (Unknown HR)",
+    "title": "YouTube Like & Earn Part-Time Job",
+    "message": "Hello! Work from home part-time job for students. Earn ₹3,000–₹5,000 daily just by liking YouTube videos. Pay ₹499 registration fee to join our Telegram task group!",
+    "isScam": true,
+    "categoryId": "fake-job",
+    "targetAudience": "student",
+    "redFlags": [
+      { "phrase": "Earn ₹3,000–₹5,000 daily", "explanation": "Unrealistic pay for a trivial task like liking videos." },
+      { "phrase": "Pay ₹499 registration fee", "explanation": "Genuine jobs and internships never charge a registration or joining fee." }
+    ],
+    "explanation": "This is a classic 'prepaid task' scam targeting students. After the small fee, scammers ask for bigger deposits and then block you."
+  },
+  {
+    "id": "sc-3",
+    "channel": "SMS",
+    "sender": "HDFCBK",
+    "title": "Legitimate Bank Debit Alert",
+    "message": "HDFC Bank: Rs. 450.00 debited from A/c **4821 on 08-12-26 to VPA zomato@okaxis (UPI Ref 634219801234). Not you? Call 1800-202-6161.",
+    "isScam": false,
+    "categoryId": null,
+    "targetAudience": "both",
+    "redFlags": [],
+    "explanation": "This is a genuine transaction alert: it has no suspicious links, doesn't ask for an OTP or PIN, and lists HDFC Bank's official toll-free number."
+  },
+  {
+    "id": "sc-4",
+    "channel": "Call",
+    "sender": "+91 74XXX-XX109 (Caller claiming to be CBI)",
+    "title": "Digital Arrest Video Call",
+    "message": "This is CBI Cyber Cell Mumbai. A FedEx parcel in your name has illegal drugs. You are under Digital Arrest. Stay on this video call, do not tell anyone, and transfer ₹50,000 for verification.",
+    "isScam": true,
+    "categoryId": "digital-arrest",
+    "targetAudience": "senior",
+    "redFlags": [
+      { "phrase": "Digital Arrest", "explanation": "Indian law has NO concept of 'Digital Arrest'. Police never arrest or investigate over video calls." },
+      { "phrase": "transfer ₹50,000 for verification", "explanation": "Law enforcement never asks you to transfer money to 'verify' your innocence." }
+    ],
+    "explanation": "Hang up immediately. Scammers use fear and isolation ('do not tell anyone') to force victims—especially senior citizens—into transferring savings."
+  },
+  {
+    "id": "sc-5",
+    "channel": "WhatsApp",
+    "sender": "OLX Buyer (+91 81XXX-XX902)",
+    "title": "QR Code to Receive Payment",
+    "message": "I am an Army officer and want to buy your study table for ₹4,000. I am sending you a QR code—scan it and enter your UPI PIN to receive the ₹4,000 in your account.",
+    "isScam": true,
+    "categoryId": "upi-payment",
+    "targetAudience": "student",
+    "redFlags": [
+      { "phrase": "scan it and enter your UPI PIN to receive", "explanation": "You NEVER enter your UPI PIN to receive money. Entering your PIN always deducts money from your account." }
+    ],
+    "explanation": "Scammers often pose as Army/CISF personnel to gain trust and trick sellers into approving a UPI payment instead of receiving one."
+  },
+  {
+    "id": "sc-6",
+    "channel": "SMS",
+    "sender": "UIDAI",
+    "title": "Official Aadhaar OTP",
+    "message": "123456 is your One Time Password (OTP) for Aadhaar authentication. Do not share this OTP with anyone. -UIDAI",
+    "isScam": false,
+    "categoryId": null,
+    "targetAudience": "both",
+    "redFlags": [],
+    "explanation": "This is a standard, genuine OTP SMS from UIDAI. It has no links and explicitly warns you not to share the OTP."
+  },
+  {
+    "id": "sc-7",
+    "channel": "SMS",
+    "sender": "+91 90XXX-XX331",
+    "title": "Electricity Disconnection Tonight",
+    "message": "Dear Consumer, your electricity power will be disconnected tonight at 9:30 PM because your previous month bill was not updated. Call 98XXXX1122 immediately.",
+    "isScam": true,
+    "categoryId": "phishing-links",
+    "targetAudience": "senior",
+    "redFlags": [
+      { "phrase": "disconnected tonight at 9:30 PM", "explanation": "Electricity boards do not send personal mobile numbers threatening same-night disconnection." },
+      { "phrase": "Call 98XXXX1122", "explanation": "Sent from a 10-digit personal mobile number instead of an official utility sender ID." }
+    ],
+    "explanation": "If you call the number, scammers ask you to install AnyDesk or pay via a fake link. Always check your bill in your official electricity board app."
+  },
+  {
+    "id": "sc-8",
+    "channel": "Call",
+    "sender": "+91 88XXX-XX774",
+    "title": "Bank Agent Asking for OTP to Cancel Debit",
+    "message": "Sir, I am calling from SBI Card department. Someone tried to spend ₹18,000 on your card. Tell me the 6-digit OTP you just received so I can cancel the transaction.",
+    "isScam": true,
+    "categoryId": "otp-fraud",
+    "targetAudience": "senior",
+    "redFlags": [
+      { "phrase": "Tell me the 6-digit OTP", "explanation": "Banks NEVER ask for your OTP over a call—sharing it actually approves the scammer's transaction." }
+    ],
+    "explanation": "No bank employee needs your OTP to block or cancel a transaction. Hang up and call the number on the back of your card."
+  },
+  {
+    "id": "sc-9",
+    "channel": "WhatsApp",
+    "sender": "KBC Head Office (+92 300-XXXXXXX)",
+    "title": "KBC Jio ₹25 Lakh Lucky Draw",
+    "message": "CONGRATULATIONS! Your WhatsApp number won ₹25,00,000 in the KBC Jio Lucky Draw. Contact Manager Rana Pratap and pay ₹2,500 GST processing fee to claim.",
+    "isScam": true,
+    "categoryId": "lottery-prize",
+    "targetAudience": "senior",
+    "redFlags": [
+      { "phrase": "won ₹25,00,000 in the KBC Jio Lucky Draw", "explanation": "You cannot win a lottery you never entered." },
+      { "phrase": "pay ₹2,500 GST processing fee", "explanation": "Asking for an upfront fee to release a prize is a classic lottery scam." }
+    ],
+    "explanation": "Block the number immediately. KBC and Jio do not run WhatsApp lucky draws."
+  },
+  {
+    "id": "sc-10",
+    "channel": "Email",
+    "sender": "noreply@college-placements.edu.in",
+    "title": "Official Campus Placement Drive",
+    "message": "Dear Final Year Students, TCS Campus Drive registration is open on the college placement portal until Friday 5 PM. No fee is required. Log in with your student ID.",
+    "isScam": false,
+    "categoryId": null,
+    "targetAudience": "student",
+    "redFlags": [],
+    "explanation": "This is a genuine campus notice: it comes from an official .edu.in domain, charges no fee, and directs you to your known college portal."
+  },
+  {
+    "id": "sc-11",
+    "channel": "SMS",
+    "sender": "CASHFAST",
+    "title": "5-Minute Instant Loan APK",
+    "message": "Need urgent college fees or pocket money? Get ₹25,000 instant loan in 5 minutes! No CIBIL, no documents. Download CashFast.apk here: http://bit.ly/fast-loan-apk",
+    "isScam": true,
+    "categoryId": "loan-app",
+    "targetAudience": "student",
+    "redFlags": [
+      { "phrase": "No CIBIL, no documents", "explanation": "RBI-registered lenders always verify KYC and creditworthiness." },
+      { "phrase": "CashFast.apk", "explanation": "Downloading .apk files outside Google Play Store can steal your contacts and photos for blackmail." }
+    ],
+    "explanation": "Predatory loan apps steal your contact list and gallery to harass you and your family. Only use RBI-registered banks or NBFCs."
+  },
+  {
+    "id": "sc-12",
+    "channel": "Call",
+    "sender": "1800-103-1906 (Google Search Result)",
+    "title": "Airline Refund via AnyDesk",
+    "message": "Sir, to process your IndiGo ticket refund of ₹4,200, please download AnyDesk from Play Store and share the 9-digit code on your screen with me.",
+    "isScam": true,
+    "categoryId": "tech-support",
+    "targetAudience": "both",
+    "redFlags": [
+      { "phrase": "download AnyDesk", "explanation": "AnyDesk is a remote screen-sharing app that lets scammers control your phone and banking apps." },
+      { "phrase": "share the 9-digit code", "explanation": "Never share a remote-access code with any customer support agent." }
+    ],
+    "explanation": "Scammers plant fake customer care numbers on Google. Refunds never require screen-sharing apps."
+  },
+  {
+    "id": "sc-13",
+    "channel": "SMS",
+    "sender": "INDPOST",
+    "title": "India Post Genuine Delivery",
+    "message": "Article No. EM482910291IN dispatched from Mumbai NSH on 08-12-2026. Track at indiapost.gov.in.",
+    "isScam": false,
+    "categoryId": null,
+    "targetAudience": "both",
+    "redFlags": [],
+    "explanation": "Genuine India Post tracking SMS: it uses the official .gov.in domain and does not ask for money or personal details."
+  },
+  {
+    "id": "sc-14",
+    "channel": "WhatsApp",
+    "sender": "GPay Rewards (+91 91XXX-XX820)",
+    "title": "Fake Cashback Collect Request",
+    "message": "You have unlocked a ₹1,999 Diwali Cashback! Open your Google Pay app and click 'Pay' on the ₹1,999 request we just sent to claim it.",
+    "isScam": true,
+    "categoryId": "upi-payment",
+    "targetAudience": "both",
+    "redFlags": [
+      { "phrase": "click 'Pay' on the ₹1,999 request", "explanation": "Clicking 'Pay' on a collect request sends money OUT of your account, not into it." }
+    ],
+    "explanation": "Never approve a 'Pay' or 'Collect Request' to receive cashback. Real cashback is credited automatically."
+  },
+  {
+    "id": "sc-15",
+    "channel": "Email",
+    "sender": "hr@techcorp-internships.gmail.com",
+    "title": "Fake Paid Internship Offer",
+    "message": "Congratulations! You are selected for a Software Intern role at TechCorp (Stipend ₹25,000/month). Deposit ₹1,500 as refundable laptop security fee within 2 hours.",
+    "isScam": true,
+    "categoryId": "fake-job",
+    "targetAudience": "student",
+    "redFlags": [
+      { "phrase": "gmail.com", "explanation": "Legitimate companies use their official corporate domain, not a free Gmail address." },
+      { "phrase": "Deposit ₹1,500 as refundable laptop security fee", "explanation": "Real internships never ask students to pay a security deposit." }
+    ],
+    "explanation": "Always verify internship offers on the company's official careers page or through your college placement cell."
+  },
+  {
+    "id": "sc-16",
+    "channel": "WhatsApp",
+    "sender": "Son's Photo (+91 70XXX-XX510)",
+    "title": "Relative Emergency Money Scam",
+    "message": "Papa, my phone fell in water and I am using my friend's number. I am at the hospital and need ₹12,000 urgently on this UPI ID. Please send fast, don't call!",
+    "isScam": true,
+    "categoryId": "upi-payment",
+    "targetAudience": "senior",
+    "redFlags": [
+      { "phrase": "using my friend's number", "explanation": "Scammers copy a family member's profile photo and message from an unknown number." },
+      { "phrase": "don't call", "explanation": "They discourage calling so you don't realize it's an imposter." }
+    ],
+    "explanation": "Always call your family member on their original saved number before sending any emergency money."
+  },
+  {
+    "id": "sc-17",
+    "channel": "SMS",
+    "sender": "COWIN",
+    "title": "Genuine Appointment Reminder",
+    "message": "Reminder: Your health checkup appointment at City Hospital is scheduled for tomorrow at 10:00 AM. Carry your ID proof.",
+    "isScam": false,
+    "categoryId": null,
+    "targetAudience": "senior",
+    "redFlags": [],
+    "explanation": "This is a safe, informational reminder with no links, no OTP requests, and no payment demands."
+  },
+  {
+    "id": "sc-18",
+    "channel": "SMS",
+    "sender": "AIRTEL-SIM",
+    "title": "Fake SIM Block Warning",
+    "message": "Your Airtel SIM will be deactivated in 2 hours due to incomplete e-KYC. Click http://tinyurl.com/airtel-ekyc-now to verify.",
+    "isScam": true,
+    "categoryId": "fake-kyc",
+    "targetAudience": "senior",
+    "redFlags": [
+      { "phrase": "deactivated in 2 hours", "explanation": "Creates panic with a 2-hour deadline." },
+      { "phrase": "tinyurl.com", "explanation": "Shortened URL hides the real phishing website." }
+    ],
+    "explanation": "Telecom companies never ask you to complete e-KYC via shortened links. Check your status in the official Airtel Thanks or MyJio app."
+  },
+  {
+    "id": "sc-19",
+    "channel": "Email",
+    "sender": "security@google.com",
+    "title": "Genuine New Sign-in Alert",
+    "message": "New sign-in to your Google Account from Chrome on Windows. If this was you, you don't need to do anything. If not, visit myaccount.google.com to secure your account.",
+    "isScam": false,
+    "categoryId": null,
+    "targetAudience": "both",
+    "redFlags": [],
+    "explanation": "This is a genuine security alert from google.com directing you to myaccount.google.com without asking for your password or OTP."
+  },
+  {
+    "id": "sc-20",
+    "channel": "Call",
+    "sender": "+91 99XXX-XX204",
+    "title": "Fake TRAI Number Disconnection",
+    "message": "Automated call from TRAI: All your mobile numbers will be disconnected in 2 hours due to illegal activities. Press 9 to speak to our officer.",
+    "isScam": true,
+    "categoryId": "digital-arrest",
+    "targetAudience": "both",
+    "redFlags": [
+      { "phrase": "TRAI: All your mobile numbers will be disconnected", "explanation": "TRAI does not make automated calls threatening to disconnect your SIM." },
+      { "phrase": "Press 9 to speak to our officer", "explanation": "Pressing 9 connects you to a scammer pretending to be police or CBI." }
+    ],
+    "explanation": "TRAI never disconnects individual numbers via automated calls. Hang up immediately."
+  }
+]

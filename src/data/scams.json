@@ -1,0 +1,228 @@
+[
+  {
+    "id": "upi-payment",
+    "name": "UPI & Payment Fraud",
+    "shortName": "UPI Fraud",
+    "targetAudience": "both",
+    "description": "Scammers trick you into scanning a QR code or approving a 'Collect Request' by claiming you will receive money, cashback, or a refund.",
+    "seniorDescription": "Someone asks you to scan a QR code or enter your UPI PIN to receive money. Remember: you NEVER need to enter your PIN to receive money.",
+    "warningSigns": [
+      "Asking you to enter your UPI PIN to receive a refund or prize",
+      "Sending a 'Collect / Request Money' notification instead of paying",
+      "Urgent pressure from a buyer or seller on OLX/Facebook Marketplace",
+      "Fake payment screenshots without actual bank SMS confirmation"
+    ],
+    "exampleMessage": "Congratulations! You won ₹2,500 Google Pay cashback. Scan this QR code and enter your UPI PIN to claim it immediately.",
+    "whatToDo": [
+      "Never enter your UPI PIN to receive money—PIN is only for sending money.",
+      "Decline any unknown 'Collect Request' in PhonePe, GPay, or Paytm.",
+      "Check your bank balance or official bank SMS before trusting any payment screenshot.",
+      "Report fraud immediately at 1930 or cybercrime.gov.in."
+    ],
+    "detectionRules": [
+      { "id": "upi-1", "pattern": "enter.*upi pin.*(receive|claim|refund|cashback)", "isRegex": true, "weight": 45, "flagLabel": "Asks for UPI PIN to receive money" },
+      { "id": "upi-2", "pattern": "scan.*qr.*(receive|claim|refund|prize)", "isRegex": true, "weight": 40, "flagLabel": "Asks to scan QR code to receive money" },
+      { "id": "upi-3", "pattern": "collect request", "isRegex": false, "weight": 30, "flagLabel": "Mentions UPI collect/payment request" },
+      { "id": "upi-4", "pattern": "cashback", "isRegex": false, "weight": 15, "flagLabel": "Cashback lure" },
+      { "id": "upi-5", "pattern": "upi pin", "isRegex": false, "weight": 25, "flagLabel": "Requests UPI PIN" }
+    ]
+  },
+  {
+    "id": "otp-fraud",
+    "name": "OTP Fraud",
+    "shortName": "OTP Fraud",
+    "targetAudience": "senior",
+    "description": "Fraudsters pose as bank staff, delivery agents, or relatives and ask for the One-Time Password (OTP) sent to your phone to steal funds or hijack accounts.",
+    "seniorDescription": "A caller pretends to be from your bank or a courier company and asks for the 4- or 6-digit OTP number sent to your phone. Never share an OTP with anyone.",
+    "warningSigns": [
+      "Caller claims they need an OTP to 'cancel' a wrong transaction or 'verify' delivery",
+      "Urgency or fear: 'Your account will be debited if you don't share the OTP'",
+      "Asking for OTPs for Aadhaar, bank, or WhatsApp login"
+    ],
+    "exampleMessage": "Sir, I am calling from SBI. A wrong ₹15,000 transaction was started on your card. Tell me the 6-digit OTP you just received to stop it.",
+    "whatToDo": [
+      "Never share an OTP with anyone—not even bank staff, police, or delivery agents.",
+      "Hang up immediately if someone asks for an OTP over a call.",
+      "If you shared an OTP, call your bank's official helpline and 1930 immediately."
+    ],
+    "detectionRules": [
+      { "id": "otp-1", "pattern": "(share|tell|send|give).*otp", "isRegex": true, "weight": 45, "flagLabel": "Asks you to share an OTP" },
+      { "id": "otp-2", "pattern": "otp.*(cancel|stop|reverse|refund)", "isRegex": true, "weight": 40, "flagLabel": "Claims OTP is needed to cancel or refund" },
+      { "id": "otp-3", "pattern": "\\b6[- ]?digit\\b|\\b4[- ]?digit\\b", "isRegex": true, "weight": 20, "flagLabel": "Mentions 4-digit or 6-digit code" },
+      { "id": "otp-4", "pattern": "otp", "isRegex": false, "weight": 15, "flagLabel": "Mentions OTP" }
+    ]
+  },
+  {
+    "id": "phishing-links",
+    "name": "Phishing Links",
+    "shortName": "Phishing Links",
+    "targetAudience": "both",
+    "description": "Fake SMS, WhatsApp, or email messages with shortened or lookalike URLs that lead to cloned bank, utility, or government websites to steal your login and card details.",
+    "seniorDescription": "A message with a strange website link says your electricity, bank, or parcel has a problem. Clicking it opens a fake website that steals your details.",
+    "warningSigns": [
+      "Shortened URLs (bit.ly, tinyurl) or misspelled domains (e.g. sbi-update-kyc.xyz)",
+      "Threats of electricity disconnection, SIM block, or parcel return tonight",
+      "Asking for netbanking password, ATM PIN, or card CVV on a web form"
+    ],
+    "exampleMessage": "Dear Consumer, your electricity power will be disconnected tonight at 9:30 PM due to unpaid bill. Update immediately at http://bit.ly/ebill-pay-99",
+    "whatToDo": [
+      "Do not click links in unexpected SMS or WhatsApp messages.",
+      "Always open the official app or type the official website address yourself.",
+      "Check the domain name carefully—government sites end in .gov.in or .nic.in."
+    ],
+    "detectionRules": [
+      { "id": "phish-1", "pattern": "(bit\\.ly|tinyurl\\.com|t\\.co|shorturl|rb\\.gy)", "isRegex": true, "weight": 35, "flagLabel": "Contains shortened/masked URL" },
+      { "id": "phish-2", "pattern": "https?://[^\\s]+\\.(xyz|top|click|info|tk|ml)", "isRegex": true, "weight": 35, "flagLabel": "Suspicious top-level domain (.xyz, .top, etc.)" },
+      { "id": "phish-3", "pattern": "(disconnected|suspended|blocked).*(tonight|24 hours|today|immediately)", "isRegex": true, "weight": 35, "flagLabel": "Urgent threat of disconnection or block" },
+      { "id": "phish-4", "pattern": "electricity.*(disconnect|bill|update)", "isRegex": true, "weight": 30, "flagLabel": "Fake electricity bill disconnection threat" }
+    ]
+  },
+  {
+    "id": "fake-kyc",
+    "name": "Fake KYC Updates",
+    "shortName": "Fake KYC",
+    "targetAudience": "senior",
+    "description": "Scammers send messages claiming your bank, Paytm, FASTag, or SIM card KYC has expired and will be blocked unless you click a link or call a number.",
+    "seniorDescription": "A message warns that your bank account, SIM card, or Paytm will stop working today unless you update your KYC using their link or phone number.",
+    "warningSigns": [
+      "Claims your bank account, PAN, or SIM will be blocked in 24 hours",
+      "Asks you to update KYC via a link or by calling a personal mobile number",
+      "Asks you to download screen-sharing apps like AnyDesk or TeamViewer"
+    ],
+    "exampleMessage": "URGENT: Your SBI YONO account will be blocked today because PAN/KYC is pending. Click here to update KYC: http://sbi-kyc-help.in",
+    "whatToDo": [
+      "Banks never ask you to update KYC via random SMS links.",
+      "Visit your nearest bank branch or use the official bank app directly.",
+      "Never install AnyDesk, TeamViewer, or QuickSupport for KYC."
+    ],
+    "detectionRules": [
+      { "id": "kyc-1", "pattern": "kyc.*(pending|expired|update|suspend|block)", "isRegex": true, "weight": 40, "flagLabel": "Urgent KYC expiry/block claim" },
+      { "id": "kyc-2", "pattern": "(pan|aadhaar|sim|yono|paytm).*(block|suspend|deactivat)", "isRegex": true, "weight": 35, "flagLabel": "Threatens to block account/SIM/PAN" },
+      { "id": "kyc-3", "pattern": "update kyc", "isRegex": false, "weight": 30, "flagLabel": "Prompts to update KYC" }
+    ]
+  },
+  {
+    "id": "fake-job",
+    "name": "Fake Job & Internship Offers",
+    "shortName": "Fake Jobs",
+    "targetAudience": "student",
+    "description": "Fraudsters target college students with high-paying work-from-home, YouTube/Instagram like-and-subscribe tasks, or fake internships that demand a 'registration' or 'security' fee.",
+    "seniorDescription": "Offers promising easy daily income for liking videos or data entry, but they ask you to pay a registration or deposit fee first.",
+    "warningSigns": [
+      "Promises ₹3,000–₹8,000 per day for simple tasks (liking videos, reviewing hotels)",
+      "Asks for a registration fee, laptop deposit, or 'prepaid task' investment",
+      "Recruiter uses a personal Gmail/WhatsApp number instead of an official company domain",
+      "No proper interview—instant selection letter"
+    ],
+    "exampleMessage": "Part-time job! Earn ₹3,000 to ₹5,000 daily from home by liking YouTube videos. No experience needed. Pay ₹499 registration fee to start today on Telegram.",
+    "whatToDo": [
+      "Genuine employers and internships NEVER ask you to pay a registration or security fee.",
+      "Verify internship offers through your college placement cell or official company career page.",
+      "Avoid Telegram 'prepaid task' groups that ask you to deposit money to unlock higher earnings."
+    ],
+    "detectionRules": [
+      { "id": "job-1", "pattern": "(earn|make).*(daily|per day|weekly).*(home|part[- ]?time)", "isRegex": true, "weight": 35, "flagLabel": "Unrealistic daily work-from-home income claim" },
+      { "id": "job-2", "pattern": "(registration|security|training|joining) fee", "isRegex": true, "weight": 40, "flagLabel": "Asks for upfront job/registration fee" },
+      { "id": "job-3", "pattern": "(like|subscribe|review).*(youtube|instagram|google maps).*(earn|pay|money)", "isRegex": true, "weight": 40, "flagLabel": "Paid social media task scam" },
+      { "id": "job-4", "pattern": "telegram.*(task|earn|salary)", "isRegex": true, "weight": 25, "flagLabel": "Telegram task/earning lure" }
+    ]
+  },
+  {
+    "id": "lottery-prize",
+    "name": "Lottery & Prize Scams",
+    "shortName": "Lottery Scams",
+    "targetAudience": "senior",
+    "description": "Messages claiming you won a KBC lottery, Jio lucky draw, or international prize, asking you to pay 'processing fees' or 'GST' to claim it.",
+    "seniorDescription": "You get a message or call saying you won lakhs of rupees in a lucky draw you never entered, and they ask for a small fee to release the prize.",
+    "warningSigns": [
+      "You won a contest or lottery you never participated in",
+      "Asks for 'processing fee', 'customs duty', or 'GST' before sending the prize",
+      "Uses logos of KBC, Jio, Amazon, or RBI to look authentic"
+    ],
+    "exampleMessage": "CONGRATULATIONS! Your mobile number has won ₹25,00,000 in the KBC Jio Lucky Draw. Contact Manager Rana Pratap on WhatsApp and pay ₹2,500 processing fee.",
+    "whatToDo": [
+      "If you didn't enter a contest, you cannot win it.",
+      "Never pay any fee, tax, or deposit to claim a prize.",
+      "Block the sender and do not share your bank details or Aadhaar."
+    ],
+    "detectionRules": [
+      { "id": "lot-1", "pattern": "(won|winner).*(lakh|crore|prize|lottery|lucky draw)", "isRegex": true, "weight": 45, "flagLabel": "Claims you won a lottery or lucky draw" },
+      { "id": "lot-2", "pattern": "(processing|gst|customs|tax) fee.*(claim|prize|release)", "isRegex": true, "weight": 40, "flagLabel": "Asks for fee/tax to claim a prize" },
+      { "id": "lot-3", "pattern": "\\bkbc\\b|lucky draw", "isRegex": true, "weight": 30, "flagLabel": "Mentions KBC or lucky draw" }
+    ]
+  },
+  {
+    "id": "digital-arrest",
+    "name": "\"Digital Arrest\" & Impersonation Calls",
+    "shortName": "Digital Arrest",
+    "targetAudience": "senior",
+    "description": "Scammers impersonate CBI, ED, Mumbai Police, TRAI, or Customs on video/voice calls, claiming your Aadhaar/parcel is linked to a crime and keeping you on 'digital arrest' until you transfer money.",
+    "seniorDescription": "Someone in a fake police uniform calls on WhatsApp/Skype saying your Aadhaar or parcel has drugs or illegal items, and tells you not to hang up or tell anyone while demanding money.",
+    "warningSigns": [
+      "Claims your FedEx/DHL parcel has drugs or your SIM will be disconnected by TRAI",
+      "Threatens 'digital arrest' and forces you to stay on a video call",
+      "Demands money transfer to 'verify' your bank balance or settle the case"
+    ],
+    "exampleMessage": "This is CBI Cyber Cell. Your Aadhaar is linked to a money laundering parcel. You are under Digital Arrest. Do not disconnect the video call and transfer ₹50,000 for verification.",
+    "whatToDo": [
+      "Indian law has NO concept of 'Digital Arrest'—police never investigate or arrest people over WhatsApp/Skype.",
+      "Hang up immediately and do not transfer any money.",
+      "Talk to a family member and report the number on 1930 or cybercrime.gov.in."
+    ],
+    "detectionRules": [
+      { "id": "da-1", "pattern": "digital arrest", "isRegex": false, "weight": 55, "flagLabel": "Mentions 'Digital Arrest' (always a scam)" },
+      { "id": "da-2", "pattern": "(cbi|ed|ncb|trai|customs|cyber cell).*(parcel|aadhaar|arrest|warrant|money laundering)", "isRegex": true, "weight": 45, "flagLabel": "Impersonates law enforcement/TRAI with threats" },
+      { "id": "da-3", "pattern": "(fedex|dhl).*(drugs|illegal|parcel|customs)", "isRegex": true, "weight": 40, "flagLabel": "Fake courier/drugs parcel threat" },
+      { "id": "da-4", "pattern": "do not disconnect|stay on (the )?video call", "isRegex": true, "weight": 30, "flagLabel": "Forces you to stay on the call" }
+    ]
+  },
+  {
+    "id": "loan-app",
+    "name": "Instant Loan App Fraud",
+    "shortName": "Loan App Fraud",
+    "targetAudience": "student",
+    "description": "Unregistered loan apps offer instant credit with zero paperwork, then steal your phone's contacts and photos to blackmail and harass you with morphed images.",
+    "seniorDescription": "Apps promising instant loans without documents ask for access to your contacts and photos, then threaten and blackmail you for huge interest.",
+    "warningSigns": [
+      "Instant loan approval in 5 minutes with no credit check",
+      "App is downloaded via an APK link instead of Google Play Store",
+      "Asks for permission to access Contacts, Gallery, and Call Logs",
+      "Extremely short repayment period (7 days) with hidden charges"
+    ],
+    "exampleMessage": "Instant Personal Loan up to ₹50,000 in 5 minutes! No CIBIL, no documents. Download our APK app now and get money directly in your account.",
+    "whatToDo": [
+      "Never download loan apps from WhatsApp/SMS APK links.",
+      "Verify that any lender is registered with the RBI before applying.",
+      "If harassed or blackmailed, do not pay—save screenshots and report to 1930."
+    ],
+    "detectionRules": [
+      { "id": "loan-1", "pattern": "instant loan.*(no cibil|no doc|5 min|without doc)", "isRegex": true, "weight": 40, "flagLabel": "Instant loan with no CIBIL/documents" },
+      { "id": "loan-2", "pattern": "\\.apk", "isRegex": true, "weight": 35, "flagLabel": "Asks to download an APK file outside Play Store" },
+      { "id": "loan-3", "pattern": "(morphed|contacts|gallery).*(harass|leak|pay)", "isRegex": true, "weight": 35, "flagLabel": "Loan app blackmail/harassment threat" }
+    ]
+  },
+  {
+    "id": "tech-support",
+    "name": "Tech Support & Screen-Sharing Scams",
+    "shortName": "Tech Support",
+    "targetAudience": "both",
+    "description": "Fake customer care numbers found on Google or pop-up warnings trick you into installing remote-access apps (AnyDesk, TeamViewer) so scammers can control your phone and drain your bank account.",
+    "seniorDescription": "A fake customer care agent asks you to install an app like AnyDesk or TeamViewer to 'fix' your phone or issue, which lets them see your screen and steal money.",
+    "warningSigns": [
+      "Asks you to install AnyDesk, TeamViewer, QuickSupport, or RustDesk",
+      "Found the customer care number via a random Google search instead of the official app",
+      "Popup says 'Your device is hacked/infected, call this number immediately'"
+    ],
+    "exampleMessage": "To process your airline ticket refund, please download AnyDesk from Play Store and share the 9-digit code on your screen with our support agent.",
+    "whatToDo": [
+      "Never install screen-sharing apps for customer support or refunds.",
+      "Always get customer care numbers from the official app or website—never from Google Ads.",
+      "If someone is viewing your screen, turn off Wi-Fi/mobile data immediately."
+    ],
+    "detectionRules": [
+      { "id": "tech-1", "pattern": "(anydesk|teamviewer|quicksupport|rustdesk)", "isRegex": true, "weight": 45, "flagLabel": "Asks to install remote screen-sharing app" },
+      { "id": "tech-2", "pattern": "(9[- ]?digit|remote) code", "isRegex": true, "weight": 30, "flagLabel": "Asks for remote access code" },
+      { "id": "tech-3", "pattern": "device.*(hacked|infected|virus).*call", "isRegex": true, "weight": 35, "flagLabel": "Fake virus/hacked device popup" }
+    ]
+  }
+]

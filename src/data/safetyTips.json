@@ -1,0 +1,38 @@
+[
+  {
+    "id": "tip-1",
+    "title": "UPI PIN is only for sending",
+    "description": "You never need to enter your UPI PIN or scan a QR code to receive money, cashback, or a refund.",
+    "targetAudience": "both"
+  },
+  {
+    "id": "tip-2",
+    "title": "No job asks for a fee",
+    "description": "Legitimate internships and part-time jobs never ask for registration fees, laptop deposits, or Telegram task recharges.",
+    "targetAudience": "student"
+  },
+  {
+    "id": "tip-3",
+    "title": "Digital Arrest does not exist",
+    "description": "Police, CBI, or TRAI never arrest or interrogate anyone over WhatsApp or Skype video calls. Hang up immediately.",
+    "targetAudience": "senior"
+  },
+  {
+    "id": "tip-4",
+    "title": "Never share your OTP",
+    "description": "No bank, courier, or government office will ever call you to ask for a 4- or 6-digit OTP.",
+    "targetAudience": "senior"
+  },
+  {
+    "id": "tip-5",
+    "title": "Avoid APK loan & reward apps",
+    "description": "Only install apps from Google Play Store or Apple App Store. APK links can steal your contacts and photos.",
+    "targetAudience": "student"
+  },
+  {
+    "id": "tip-6",
+    "title": "Never install AnyDesk for support",
+    "description": "Screen-sharing apps like AnyDesk or TeamViewer let scammers control your phone and drain your bank account.",
+    "targetAudience": "both"
+  }
+]
