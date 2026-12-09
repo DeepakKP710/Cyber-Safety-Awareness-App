@@ -1,10 +1,19 @@
 import React from 'react';
-import { NavLink } from 'react-router-dom';
-import { Home, ShieldCheck, GraduationCap, Users, SearchCheck } from 'lucide-react';
+import { NavLink, Link } from 'react-router-dom';
+import {
+  Home,
+  ShieldCheck,
+  GraduationCap,
+  Users,
+  SearchCheck,
+  UserCircle2,
+} from 'lucide-react';
 import { useApp } from '../context/AppContext';
+import { useAuth } from '../context/AuthContext';
 
 export function Layout({ children }: { children: React.ReactNode }) {
   const { mode, setMode } = useApp();
+  const { user, isConfigured } = useAuth();
   const isSenior = mode === 'senior';
 
   return (
@@ -42,42 +51,62 @@ export function Layout({ children }: { children: React.ReactNode }) {
             </div>
           </div>
 
-          {/* Student / Senior Mode Toggle */}
-          <div
-            role="group"
-            aria-label="Select audience mode"
-            className={`inline-flex rounded-full p-1 border ${
-              isSenior
-                ? 'bg-slate-800 border-slate-700'
-                : 'bg-slate-100 border-slate-200'
-            }`}
-          >
-            <button
-              type="button"
-              onClick={() => setMode('student')}
-              className={`flex items-center gap-1 px-3 py-1 rounded-full text-xs font-semibold transition-colors cursor-pointer ${
-                mode === 'student'
-                  ? 'bg-indigo-600 text-white shadow-sm'
-                  : isSenior
-                  ? 'text-slate-300 hover:text-white'
-                  : 'text-slate-600 hover:text-slate-900'
+          {/* Mode Toggle + Profile Link */}
+          <div className="flex items-center gap-2">
+            <div
+              role="group"
+              aria-label="Select audience mode"
+              className={`inline-flex rounded-full p-1 border ${
+                isSenior
+                  ? 'bg-slate-800 border-slate-700'
+                  : 'bg-slate-100 border-slate-200'
               }`}
             >
-              <GraduationCap className="w-3.5 h-3.5" />
-              Student
-            </button>
-            <button
-              type="button"
-              onClick={() => setMode('senior')}
-              className={`flex items-center gap-1 px-3 py-1 rounded-full text-xs font-semibold transition-colors cursor-pointer ${
-                mode === 'senior'
-                  ? 'bg-amber-400 text-slate-950 shadow-sm'
-                  : 'text-slate-600 hover:text-slate-900'
-              }`}
-            >
-              <Users className="w-3.5 h-3.5" />
-              Senior
-            </button>
+              <button
+                type="button"
+                onClick={() => setMode('student')}
+                className={`flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold transition-colors cursor-pointer ${
+                  mode === 'student'
+                    ? 'bg-indigo-600 text-white shadow-sm'
+                    : isSenior
+                    ? 'text-slate-300 hover:text-white'
+                    : 'text-slate-600 hover:text-slate-900'
+                }`}
+              >
+                <GraduationCap className="w-3.5 h-3.5" />
+                Student
+              </button>
+              <button
+                type="button"
+                onClick={() => setMode('senior')}
+                className={`flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold transition-colors cursor-pointer ${
+                  mode === 'senior'
+                    ? 'bg-amber-400 text-slate-950 shadow-sm'
+                    : 'text-slate-600 hover:text-slate-900'
+                }`}
+              >
+                <Users className="w-3.5 h-3.5" />
+                Senior
+              </button>
+            </div>
+
+            {isConfigured && (
+              <Link
+                to="/profile"
+                aria-label={user ? 'Your Profile' : 'Sign In'}
+                className={`inline-flex items-center justify-center p-2 rounded-full border transition-colors ${
+                  user
+                    ? isSenior
+                      ? 'bg-amber-400 text-slate-950 border-amber-400'
+                      : 'bg-indigo-50 text-indigo-700 border-indigo-200'
+                    : isSenior
+                    ? 'bg-slate-800 text-slate-200 border-slate-700 hover:text-white'
+                    : 'bg-slate-100 text-slate-700 border-slate-200 hover:bg-slate-200'
+                }`}
+              >
+                <UserCircle2 className="w-5 h-5" />
+              </Link>
+            )}
           </div>
         </div>
       </header>

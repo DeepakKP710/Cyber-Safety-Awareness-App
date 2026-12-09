@@ -8,11 +8,10 @@ import {
   CheckCircle2,
   BookOpen,
   Lightbulb,
-  Users,
-  Sparkles,
 } from 'lucide-react';
 import { SCAM_CATEGORIES, SAFETY_TIPS } from '../services/scamAnalyzer';
 import { useApp } from '../context/AppContext';
+import { CommunitySection } from '../components/CommunitySection';
 
 export function HomePage() {
   const { mode, progress, markCategoryLearned, scoreBreakdown } = useApp();
@@ -279,26 +278,8 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* Future Scope: Community (Coming Soon) */}
-      <section
-        aria-label="Community Coming Soon"
-        className="rounded-2xl border border-dashed border-slate-300 bg-slate-100/70 p-4 space-y-2"
-      >
-        <div className="flex items-center justify-between">
-          <div className="flex items-center gap-2 font-bold text-slate-800">
-            <Users className="w-5 h-5 text-indigo-600" />
-            <span>Community</span>
-          </div>
-          <span className="inline-flex items-center gap-1 text-[11px] font-bold uppercase px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-800">
-            <Sparkles className="w-3 h-3" /> Coming Soon
-          </span>
-        </div>
-        <p className="text-xs text-slate-600 leading-relaxed">
-          Soon you&apos;ll be able to view crowd-sourced scam reports, trending regional
-          fraud alerts, and verified warnings shared by students and families across
-          India.
-        </p>
-      </section>
+      {/* Community Reports & Trends */}
+      <CommunitySection />
     </div>
   );
 }
