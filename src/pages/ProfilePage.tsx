@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { useNavigate } from 'react-router-dom';
 import {
   UserCircle2,
   LogIn,
@@ -18,6 +19,7 @@ export function ProfilePage() {
   const { isConfigured, user, profile, loading, signIn, signUp, signOut, updateProfile } =
     useAuth();
   const { mode, setMode, syncStatus } = useApp();
+  const navigate = useNavigate();
   const isSenior = mode === 'senior';
 
   const [authTab, setAuthTab] = useState<'login' | 'signup'>('login');
@@ -57,8 +59,10 @@ export function ProfilePage() {
       if (res.error) {
         setErrorMsg(res.error);
       } else {
-        setSuccessMsg('Signed in! Your progress is synced.');
         setPassword('');
+        setSubmitting(false);
+        navigate('/');
+        return;
       }
     } else {
       const res = await signUp(email, password, displayName, mode);
@@ -70,8 +74,10 @@ export function ProfilePage() {
         );
         setPassword('');
       } else {
-        setSuccessMsg('Account created and signed in!');
         setPassword('');
+        setSubmitting(false);
+        navigate('/');
+        return;
       }
     }
     setSubmitting(false);
@@ -86,7 +92,7 @@ export function ProfilePage() {
     if (res.error) {
       setErrorMsg(res.error);
     } else {
-      setSuccessMsg('Profile updated.');
+      setSuccessMsg('Saved');
     }
     setSavingProfile(false);
   };
@@ -95,6 +101,7 @@ export function ProfilePage() {
     setErrorMsg(null);
     setSuccessMsg(null);
     await signOut();
+    navigate('/');
   };
 
   if (!isConfigured) {
